@@ -1,0 +1,131 @@
+/* 
+ Template by 
+  https://webportfolios.dev | MIT License
+*/
+
+:root[data-theme="light"] {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --accent-color: #5c98ff;
+  --skill-bg-color: #dddddd;
+  --svg-color: #767676;
+}
+
+:root[data-theme="dark"] {
+  --bg-color: #0f0f0f;
+  --text-color: #f5f5f5;
+  --accent-color: #5c98ff;
+  --skill-bg-color: #2a2a2a;
+  --svg-color: #b0b0b0;
+}
+
+#light-icon,
+#dark-icon {
+  display: none;
+}
+
+[data-theme="light"] #light-icon {
+  display: inline;
+}
+
+[data-theme="dark"] #dark-icon {
+  display: inline;
+}
+
+body {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 100px 40px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* Lists */
+.socials-list,
+.project-skills,
+.project-links-list {
+  padding: 0px 0px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Removing defaults */
+ul li {
+  list-style: none;
+}
+
+button {
+  background: none;
+  color: inherit;
+  border: none;
+  padding: 0;
+  font: inherit;
+  cursor: pointer;
+  outline: inherit;
+}
+
+.socials-item a svg,
+.project-links-item a svg {
+  color: var(--svg-color);
+}
+
+.socials-item a svg:hover,
+.project-links-item a svg:hover {
+  color: var(--accent-color);
+  cursor: pointer;
+}
+
+.name {
+  font-size: 27px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.description {
+  font-size: 19px;
+  margin-top: 8px;
+  margin-bottom: 0px;
+}
+
+h2 {
+  font-size: 19px;
+}
+
+.experience-section {
+  padding: 8px 0;
+}
+
+.experience-job-title {
+  margin-bottom: 2px;
+}
+
+.experience-job-info {
+  margin-top: 12px;
+}
+
+.project-skills li {
+  background-color: var(--skill-bg-color);
+  color: var(--svg-color);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.project-title {
+  margin-bottom: 8px;
+}
+
+.project-description {
+  margin-top: 8px;
+}
+
+/* rimuove per tutti i link */
+a { text-decoration: none; }
+
+/* opzionale: mantieni senza underline anche su stati */
+a:link, a:visited, a:hover, a:active { text-decoration: none; }
