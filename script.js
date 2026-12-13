@@ -59,10 +59,6 @@ function applyTheme(theme) {
 
 (function calculateAge() {
 
-    const birthDate = new Date(
-        "2006-12-14T00:00:00+01:00"
-    );
-
     const element =
         document.getElementById("age-decimal");
 
@@ -73,19 +69,22 @@ function applyTheme(theme) {
 
         const now = new Date();
 
-        const millisecondsPerYear =
-            365.2425 *
-            24 *
-            60 *
-            60 *
-            1000;
+        // Mezzanotte del 14 dicembre in Italia (UTC+1)
+        const birthday = year =>
+            Date.UTC(year, 11, 13, 23);
+
+        const birthYear = 2006;
+
+        let lastYear = now.getUTCFullYear();
+
+        if (now.getTime() < birthday(lastYear)) lastYear--;
+
+        const last = birthday(lastYear);
+        const next = birthday(lastYear + 1);
 
         const age =
-            (
-                now.getTime() -
-                birthDate.getTime()
-            ) /
-            millisecondsPerYear;
+            lastYear - birthYear +
+            (now.getTime() - last) / (next - last);
 
 
         element.textContent =
